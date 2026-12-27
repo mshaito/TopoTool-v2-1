@@ -51,11 +51,42 @@ st.markdown("""
 <div class="hero"><h1>TopoTool v2.1</h1><p>Global topographic and wetness analysis</p></div>
 <div class="mobile-help" role="note">On a small screen, open the sidebar using the arrow at the top left for analysis settings.</div>
 """,unsafe_allow_html=True)
-st.caption("Developed by [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito/) · H2I Lab research workflow")
-with st.expander("About TopoTool and its outputs"):
-    st.write("Select an area, choose a DEM and optional buildings, then run. Elevation shows terrain height; slope shows steepness; D8 accumulation counts contributing cells; TWI indicates relative terrain wetness potential. High TWI does not predict flood depth or establish suitability for construction.")
-    st.caption("The 30 m Mapzen terrain mosaic was formerly named SRTM1 in elevation 1.x. Actual source resolution and availability vary. The routing buffer is not necessarily a full upstream catchment.")
+# Display developer and research credits in the main area directly below
+# the title. Keep the sidebar focused on analysis settings.
+st.markdown(
+    "**Streamlit application**  \n"
+    f"Developed by [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito) · Version {APP_VERSION}\n\n"
+    "**Original research tool**  \n"
+    "Qianjin Zheng, Shihab Uddin & Adnan Rajib · Hydrology and Hydroinformatics Innovation (H2I) Lab · The University of Texas at Arlington  \n"
+    f"[Original notebook]({SOURCE_NOTEBOOK}) · [H2I Lab](https://www.adnanrajib.com/)"
+)
 
+# Collapsible quick-start guide: keep instructions available without
+# crowding the initial display. No analysis runs when the section is opened.
+with st.expander("ℹ️ About and how to use TopoTool", expanded=False):
+    st.markdown("""
+**About TopoTool**
+
+TopoTool is a web-based GIS tool for global topographic and drainage analysis. It uses a 30 m projected grid to calculate elevation, slope, D8 flow accumulation and the Topographic Wetness Index (TWI), with optional building footprints.
+
+**How to use**
+
+1. Open **Analysis settings** in the sidebar. Choose online terrain, upload a single-band elevation GeoTIFF in meters, or select the synthetic demonstration to try the workflow.
+2. Define your **study area**. Search for a city, use your current location (with browser permission), enter coordinates, draw a polygon on the map, or upload a GeoJSON / zipped shapefile boundary. Choose **Center drawing map** to navigate to a searched city without creating a study boundary.
+3. Choose optional **building footprints**. Select **Automatic (U.S. or Google)** to let the app select a provider and try an available fallback, or choose a specific source. Select **Run terrain only (skip building downloads)** to omit footprint downloads without changing your source selection. Under Advanced terrain settings, adjust the routing buffer, minimum TWI slope, and TWI convention if needed.
+4. Click **Run topographic analysis**. Allow time for terrain processing and optional building downloads.
+5. Explore the **interactive map**, **terrain maps** and **summary & parameters**. Use **Download results** to save individual GIS layers or the complete results ZIP.
+
+**Understanding the results**
+
+- **Elevation (DEM):** terrain height in meters.
+- **Slope:** terrain steepness in degrees.
+- **Flow accumulation:** the number of contributing upstream cells.
+- **TWI:** relative potential for wetness based on contributing area and slope.
+- **Building footprints:** optional contextual overlays where data are available.
+
+**Limitations:** TWI is a terrain-based screening index, not a flood-depth prediction. The processing buffer may not capture the full upstream catchment; DEM accuracy, site conditions and building-data coverage vary. Synthetic demonstration data are not real-world observations. The online Mapzen/Skadi terrain mosaic was formerly named SRTM1 in elevation 1.x. Actual source resolution and coverage vary. Google Open Buildings has regional, not worldwide, coverage.
+    """)
 
 # Cache the original U.S. county URL catalog to avoid rereading it on each rerun.
 @st.cache_data(show_spinner=False)
@@ -163,12 +194,6 @@ with st.sidebar:
             format_func=lambda x: {"standard":"Standard — N (recommended)","legacy":"Legacy CT-TWI — N + 1"}[x],
             help="D8 already counts the target cell. Standard matches the original deployed v1.1.9 equation. Legacy reproduces the prior CT-TWI numerator.")
     st.caption("Fixed 30 m metric grid · D8 routing · 1,000,000-cell limit.")
-    st.divider()
-    st.markdown("**Streamlit application**")
-    st.caption(f"Developed by [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito/) · Version {APP_VERSION}")
-    st.markdown("**Original research tool**")
-    st.caption("Qianjin Zheng, Shihab Uddin & Adnan Rajib · Hydrology and Hydroinformatics Innovation (H2I) Lab · The University of Texas at Arlington")
-    st.markdown("[Original notebook]("+SOURCE_NOTEBOOK+") · [H2I Lab](https://www.adnanrajib.com)")
 
 # The study area (AOI) is a WGS84 polygon. It can be drawn, typed as bounds,
 # or supplied as a georeferenced vector file.
