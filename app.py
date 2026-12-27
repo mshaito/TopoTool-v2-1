@@ -51,15 +51,10 @@ st.markdown("""
 <div class="hero"><h1>TopoTool v2.1</h1><p>Global topographic and wetness analysis</p></div>
 <div class="mobile-help" role="note">On a small screen, open the sidebar using the arrow at the top left for analysis settings.</div>
 """,unsafe_allow_html=True)
-# Display developer and research credits in the main area directly below
-# the title. Keep the sidebar focused on analysis settings.
-st.markdown(
-    "**Streamlit application**  \n"
-    f"Developed by [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito) · Version {APP_VERSION}\n\n"
-    "**Original research tool**  \n"
-    "Qianjin Zheng, Shihab Uddin & Adnan Rajib · Hydrology and Hydroinformatics Innovation (H2I) Lab · The University of Texas at Arlington  \n"
-    f"[Original notebook]({SOURCE_NOTEBOOK}) · [H2I Lab](https://www.adnanrajib.com/)"
-)
+# Shared FPLUC-style academic branding. This call only renders the header.
+from academic_branding import render_academic_branding
+
+render_academic_branding(APP_VERSION, "Qianjin Zheng, Shihab Uddin & Adnan Rajib", SOURCE_NOTEBOOK)
 
 # Collapsible quick-start guide: keep instructions available without
 # crowding the initial display. No analysis runs when the section is opened.

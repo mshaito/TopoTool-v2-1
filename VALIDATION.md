@@ -1,7 +1,11 @@
 # TopoTool v2.1 validation
-**Test date:** December 26, 2026 · **Python:** 3.12.16 · **Streamlit:** 1.69.0
+**Backend and integration test date:** December 26, 2026 · **Python:** 3.12.16 · **Streamlit:** 1.69.0
 
-## Automated verification
+## Interface merge — December 27, 2026
+
+The latest v2.0 attribution and expanded help guide were merged into v2.1.0. The scientific backend, provider logic, dependencies and original tests are unchanged. The existing public v2.0 app remains unchanged. Three dependency-free release UI tests passed, covering credits, placement, version, and v2.1 help text. Python compilation passed for all Python files. The full scientific and Streamlit suite below was run on December 26 before the interface-only merge; it could not be rerun in the December 27 workspace because the required Streamlit packages were unavailable from its package index. Rerun the full suite in a Python 3.12 environment with the pinned dependencies and smoke-test the deployed application.
+
+## Automated verification (December 26 build)
 
 `python -m unittest discover -s tests -v`: **16/16 passed.**
 

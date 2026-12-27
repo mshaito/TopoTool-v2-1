@@ -1,14 +1,16 @@
 # TopoTool v2.1 — Global Topographic and Wetness Analysis
 
-**Streamlit application developer:** Mohammad Shaito, Ph.D.
+**Streamlit application developer:** [Mohammad Shaito, Ph.D.](https://sites.google.com/view/mohammad-shaito) · Version 2.1.0
 
 A browser-based GIS screening application that combines the convenience of [TopoTool v1.1.9](https://topotool.streamlit.app/) with the configurable terrain workflow of [CT-TWI TopoTool](https://ct-twi-topotool.streamlit.app/).
 
 The research workflow is adapted from the [H2I Lab TopoTool notebook](https://tinyurl.com/CT-TWITool), **Topography_v2_Global_updated11.17.2026.ipynb**. Original notebook developers: Qianjin Zheng, Shihab Uddin and Adnan Rajib, Hydrology and Hydroinformatics Innovation (H2I) Lab, The University of Texas at Arlington. [H2I Lab](https://www.adnanrajib.com).
 
+The shared FPLUC-style academic header uses the developer-supplied, linked CSE@UTA logo for the developer’s PhD background and the linked UTA Civil Engineering signature for the original H2I Lab research affiliation. Both preserve their full original artwork and adapt to available column width; each opens its official department website in a new tab. See [branding assets and provenance](assets/branding/README.md). This update is display-only. When updating an existing repository, copy app.py, academic_branding.py, and the complete assets/branding directory together (and the updated tests/documentation if desired). Do not overwrite local credentials.
+
 ## What's new in v2.1
 
-After inspecting the original v1.1.9 project archive, this release restores automatic building-provider selection, the explicit terrain-only override, map navigation independent of AOI selection, and the developer profile / mobile guidance. It retains the v2.0 scientific improvements.
+After inspecting the original v1.1.9 project archive, this release restores automatic building-provider selection, the explicit terrain-only override, map navigation independent of AOI selection, and the developer profile / mobile guidance. It retains the v2.0 scientific improvements and incorporates the latest v2.0 layout changes: linked developer and research credits directly below the title, and a collapsed **About and how to use TopoTool** guide.
 
 - Offline, worldwide city/town search with country/territory filters and disambiguation; no geocoding API key or live geocoding service.
 - Browser-based current location, **only after the user clicks the button and grants permission**.
@@ -50,18 +52,18 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Open the URL 
 
 ## 3. GitHub Desktop and Streamlit Cloud deployment
 
-**Recommended: deploy v2.1 in a separate GitHub repository first.** This preserves both current applications until the new version has been tested on Streamlit Cloud.
+**Recommended: deploy v2.1 in a separate GitHub repository first.** This preserves all existing public applications, including [TopoTool v2.0](https://topotool-v2.streamlit.app/), until the new version has been tested on Streamlit Cloud.
 
 1. Download and extract the project ZIP.
-2. Open **GitHub Desktop → File → New Repository**. Name it `TopoTool-v2` and choose a local folder. Create it.
+2. Open **GitHub Desktop → File → New Repository**. Name it `TopoTool-v2-1` and choose a local folder. Create it.
 3. Copy all extracted project files into the repository root. On macOS, press **Command + Shift + .** in Finder to show hidden items, including `.streamlit`, `.gitignore` and `.python-version`. The root must contain `app.py`, `topotool.py`, `location_tools.py`, `requirements.txt`, the catalog, and the hidden settings folder. Do not copy the ZIP or create an extra nested project directory.
 4. In GitHub Desktop, check the changed files. Add:
-   - **Summary:** `Release TopoTool v2.1 with automatic buildings, global location search and standardized TWI`
-   - **Description:** `Combine the original TopoTool interface with buffered D8 routing, offline city/country lookup, permission-based browser location, automatic building-source selection, custom DEM and AOI uploads, standard/legacy TWI conventions, individual GIS downloads, and reproducible run metadata. Tested with Python 3.12.`
+   - **Summary:** `Release TopoTool v2.1.0 with automatic building selection and updated help`
+   - **Description:** `Combine the original TopoTool interface with buffered D8 routing, offline city/country lookup, permission-based browser location, automatic building-source selection, custom DEM and AOI uploads, standard/legacy TWI conventions, individual GIS downloads, and reproducible run metadata. Add linked developer/research attribution and a collapsible quick-start guide beneath the title. Use Python 3.12.`
 5. **Commit to main**, then **Publish repository**. Choose public/private visibility according to your publication rights and organization requirements.
-6. Open [Streamlit Community Cloud](https://share.streamlit.io/) and create a new app from the new repository (e.g., `mshaito/TopoTool-v2` if that name is available). Branch: `main`; main file path: `app.py`; choose a new available subdomain.
+6. Open [Streamlit Community Cloud](https://share.streamlit.io/) and create a new app from the new repository (e.g., `mshaito/TopoTool-v2-1` if that name is available). Branch: `main`; main file path: `app.py`; request `topotool-v2-1` as the app subdomain if available.
 7. In **Advanced settings** or the app's **Settings → General**, select **Python 3.12**. This is the version that resolved the earlier CT-TWI build failure. Deploy (or save/reboot after changing it).
-8. First test **Synthetic demonstration** with the default coordinates, then online terrain, city search, browser location with permission, and optional footprints. Only replace either public app after review.
+8. First test **Synthetic demonstration** with the default coordinates, then online terrain, city search, browser location with permission, and optional footprints. Keep the existing public apps unchanged until the new deployment has been reviewed.
 
 Python packages are installed automatically from requirements.txt. The additional GeoNamesCache dependency is approximately 35 MB compressed. It makes place search independent of a network geocoding provider.
 
