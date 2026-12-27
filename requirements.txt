@@ -1,0 +1,21 @@
+# Tested with Python 3.12.16. Pin the scientific and interface dependencies.
+streamlit==1.69.0
+streamlit-folium==0.29.0
+folium==0.20.0
+rasterio==1.5.2
+numpy==2.3.5
+pysheds==0.5
+numba==0.68.1
+scipy==1.17.0
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+pandas==2.2.3
+matplotlib==3.10.8
+requests==2.34.2
+s2sphere==0.2.5
+gdown==5.2.2
+
+# Built-in offline GeoNames city/country search; no geocoding API key.
+geonamescache==3.0.2
